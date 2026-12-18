@@ -117,7 +117,7 @@ export function Dashboard() {
         );
 
         return (
-            <div className="w-full flex justify-center flex-wrap gap-10 p-10">
+            <div className="w-full flex justify-center flex-wrap gap-10 p-10 pt-5">
                 {projects.docs.map((project) => {
                     if(project.data()["invited-users"].includes(auth.currentUser.email)) {
                         return <ProjectInvite key={project.id} id={project.id} name={project.data().title} 
@@ -139,20 +139,20 @@ export function Dashboard() {
     }
 
     return (
-        <div className="w-full flex flex-col justify-center gap-10 p-10">
-            <Card className="w-full p-5">
+        <div className="w-full flex flex-col justify-center items-center gap-10 p-10">
+            <Card className="w-full p-5 max-w-6xl">
                 <CardHeader>
-                    <CardTitle>Welcome!</CardTitle>
+                    <CardTitle className="text-xl">Welcome!</CardTitle>
                     <CardDescription>
                         This is the dashboard where you can access and manage all of your current projects.
                     </CardDescription>
                 </CardHeader>
             </Card>
 
-            <Card className="w-full p-5">
+            <Card className="w-full p-5 max-w-6xl">
                 <CardHeader>
                     <div className="w-full flex flex-row items-end justify-between gap-5">
-                        <CardTitle>Projects</CardTitle>
+                        <CardTitle className="text-xl">Projects</CardTitle>
 
                         <Button className="w-50" onClick={() => navigate("/create-project")}>
                             Create New Project
