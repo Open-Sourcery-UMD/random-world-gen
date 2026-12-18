@@ -70,6 +70,7 @@ function App() {
   return (
     <AppProviders>
         <Router basename={import.meta.env.BASE_URL}>
+          <div className="flex min-h-screen flex-col">
           <header className="w-full bg-slate-900 text-white">
             <nav className="mx-auto flex items-center justify-between py-4 px-6">
               <Link to="/" className="text-xl font-bold tracking-tight">
@@ -100,28 +101,34 @@ function App() {
               </div>
             </nav>
           </header>
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/dashboard" element={
+                <RequireVerifiedUser user={user} authLoading={authLoading} >
+                  <Dashboard />
+                </RequireVerifiedUser>
+              } />
+              <Route path="/verify-email" element={<VerifyEmail user={user} authLoading={authLoading} onVerified={() => setEmailVerified(true)} />} />
+              <Route path="/settings" element={
+                (user ? <Settings /> : <Navigate to="/login" replace />)
+              } />
+              <Route path="/create-project" element={
+                <RequireVerifiedUser user={user} authLoading={authLoading} >
+                  <CreateProject />
+                </RequireVerifiedUser>
+              } />
+              <Route path="/edit" element={<EditProject user={user} authLoading={authLoading} />} />
+              <Route path="/gen-settings" element={<GenerationSettings user={user} authLoading={authLoading} />} />
+            </Routes>
+          </main>
 
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/dashboard" element={
-              <RequireVerifiedUser user={user} authLoading={authLoading} >
-                <Dashboard />
-              </RequireVerifiedUser>
-            } />
-            <Route path="/verify-email" element={<VerifyEmail user={user} authLoading={authLoading} onVerified={() => setEmailVerified(true)} />} />
-            <Route path="/settings" element={
-              (user ? <Settings /> : <Navigate to="/login" replace />)
-            } />
-            <Route path="/create-project" element={
-              <RequireVerifiedUser user={user} authLoading={authLoading} >
-                <CreateProject />
-              </RequireVerifiedUser>
-            } />
-            <Route path="/edit" element={<EditProject user={user} authLoading={authLoading} />} />
-            <Route path="/gen-settings" element={<GenerationSettings user={user} authLoading={authLoading} />} />
-          </Routes>
+          <footer className="flex flex-row justify-end items-center h-20 px-5 bg-slate-900 w-full">
+            <p className="text-white text-xl font-bold">Random Worlds</p>
+          </footer>
+          </div>
         </Router> 
     </AppProviders>
   )
